@@ -11,12 +11,30 @@
 
   <section id="s-start" class="screen center active">
     <div class="time">7:00<small>AM</small></div>
-    <p>Lecture Class. Allow camera access, then dismiss the alarm with three gestures.</p>
+    <p>Gesture alarm prototype. Tap start to load hand tracking.</p>
     <button id="start">Start alarm demo</button>
     <p id="loading" aria-live="polite"></p>
   </section>
 
+  <section id="s-list" class="screen top">
+    <div class="bar"><h1>Alarms</h1><button id="plus" class="plus" aria-label="Add alarm">+</button></div>
+    <ul id="alarms" class="alarms"></ul>
+    <p id="empty" class="muted">No alarms yet. Tap + to add one.</p>
+  </section>
+
+  <section id="s-edit" class="screen top">
+    <div class="bar"><button id="cancel" class="txt">Cancel</button><h2>New alarm</h2><button id="save" class="txt" disabled>Save</button></div>
+    <input id="time" type="time" value="07:00" class="timein" aria-label="Alarm time">
+    <div class="days" id="days"></div>
+    <div class="cap left">WAKE-UP GESTURES: PICK AT LEAST 3 (<span id="count">0</span> CHOSEN)</div>
+    <div class="grid" id="grid"></div>
+    <div class="cap left">GESTURES PER ALARM</div>
+    <div class="segctl" id="diff"><button data-n="1" class="on">1</button><button data-n="2">2</button><button data-n="3">3</button></div>
+    <div class="row"><span>Sound</span><span class="muted">Chime</span></div>
+  </section>
+
   <section id="s-ring" class="screen">
+    <div class="testbar"><button id="tback" class="txt">‹ Back</button><span id="ttitle"></span><span style="width:64px"></span></div>
     <div class="time">7:00<small>AM</small></div>
     <div class="label">Lecture Class</div>
     <svg class="speaker" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -43,6 +61,20 @@
     <div class="bottom"><button id="done">Done</button></div>
   </section>
 </main>
+
+<aside id="fac" hidden>
+  <h3>Facilitator <small>(press F)</small></h3>
+  <p id="fstate" class="muted"></p><p id="furls" class="muted"></p>
+  <label>Participant <input id="pid" placeholder="P1"></label>
+  <label>Version <input id="ver" value="v1"></label>
+  <label>Condition <select id="cond"><option>Normal</option><option>Low light reclined</option><option>Handling check</option></select></label>
+  <button id="fring">Ring alarm now</button>
+  <button id="frand">Ring in 5–20 s (random)</button>
+  <button id="fend" hidden>End handling trial</button>
+  <table id="ftable"></table>
+  <button id="fcsv">Copy CSV</button><button id="fclear">Clear</button>
+</aside>
+<button id="ftoggle" class="ftoggle">Facilitator</button>
 
 <script type="module" src="script.js"></script>
 </body>
